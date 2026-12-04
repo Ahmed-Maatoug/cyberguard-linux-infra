@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operations Report — Topic 20: CyberGuard Corp.</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #2563eb;
+      --cyan: #0891b2;
+      --emerald: #059669;
+      --amber: #d97706;
+      --purple: #7c3aed;
+      --rose: #e11d48;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg-light: #f8fafc;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+      background: #e2e8f0;
+      line-height: 1.55;
+      font-size: 10.2pt;
+    }
+    .page {
+      max-width: 210mm;
+      margin: 20px auto;
+      background: #ffffff;
+      padding: 16mm 18mm;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      border-radius: 6px;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .page {
+        margin: 0;
+        padding: 12mm 14mm;
+        box-shadow: none;
+        border-radius: 0;
+        page-break-after: always;
+      }
+      .no-print { display: none; }
+    }
+    .print-bar {
+      max-width: 210mm;
+      margin: 16px auto 0;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    .print-btn {
+      background: var(--cyan);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cover-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 26px 28px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      border-bottom: 5px solid var(--cyan);
+    }
+    .cover-tag {
+      display: inline-block;
+      background: rgba(8, 145, 178, 0.3);
+      border: 1px solid #22d3ee;
+      color: #cffafe;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .cover-header h1 { font-size: 1.8rem; margin-bottom: 4px; }
+    .cover-header p { color: #cbd5e1; font-size: 0.95rem; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .meta-box {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      padding: 9px 12px;
+      border-radius: 6px;
+    }
+    .meta-label { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .meta-value { font-size: 0.92rem; font-weight: 600; color: var(--navy); }
+    h2 {
+      font-size: 1.2rem;
+      color: var(--navy);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 5px;
+      margin: 18px 0 10px;
+    }
+    p { margin-bottom: 9px; color: var(--slate); }
+    .pkg-badge {
+      display: inline-block;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .bg-blue   { background: var(--blue); }
+    .bg-cyan   { background: var(--cyan); }
+    .bg-green  { background: var(--emerald); }
+    .bg-amber  { background: var(--amber); }
+    .bg-purple { background: var(--purple); }
+    .bg-rose   { background: var(--rose); }
+    .callout {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid var(--emerald);
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin: 10px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 0.84rem;
+    }
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: left;
+      padding: 7px 9px;
+      font-weight: 600;
+    }
+    td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border);
+      color: var(--slate);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: var(--bg-light); }
+    code {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 0.84em;
+      border: 1px solid #e2e8f0;
+    }
+    .arch-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 8px;
+      font-family: Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      white-space: pre;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+    .script-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 13px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+    .script-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    ul { margin-left: 18px; margin-bottom: 8px; color: var(--slate); }
+    li { margin-bottom: 3px; }
+  </style>
+</head>
+<body>
+
+  <div class="print-bar no-print">
+    <span><strong>Presentation Report:</strong> Click "Print / Save as PDF" and enable <em>Background graphics</em>.</span>
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- ==================== PAGE 1: COVER & ARCHITECTURE ==================== -->
+  <div class="page">
+    <div class="cover-header">
+      <div class="cover-tag">Capstone Operations Report &bull; Topic 20</div>
+      <h1>CyberGuard Corp. — Secure SME Server</h1>
+      <p>Deployment, Storage, Hardening, Services &amp; Containerization on Rocky Linux 10.3</p>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <div class="meta-label">Institution &amp; Module</div>
+        <div class="meta-value">École Polytechnique de Sousse &bull; System Administration</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Team Members</div>
+        <div class="meta-value">Ahmed Maatoug &amp; Mayssa Ben Ammar</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Lecturer</div>
+        <div class="meta-value">Dr Wyssem FATHALLAH (2026–2027)</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Server Hostname &amp; Static IP</div>
+        <div class="meta-value"><code>srv-cyber</code> &bull; <code>192.168.56.40/24</code></div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Security Posture</div>
+        <div class="meta-value">SELinux: <code>Enforcing</code> &bull; SSH: Key-Only &bull; Firewalld: Least Privilege</div>
+      </div>
+    </div>
+
+    <h2>1. Project Concept &amp; Business Scenario</h2>
+    <p>
+      <strong>CyberGuard Corp.</strong> is an IT Consulting &amp; Security Audit SME. We designed, deployed,
+      and hardened a complete <strong>Rocky Linux 10.3</strong> server (<code>srv-cyber</code>) in
+      <strong>Oracle VirtualBox 7.2</strong> (2 vCPUs, 4 GB RAM, 4 virtual disks, 2 NICs). It isolates
+      confidential audit files, protects backups with RAID 1, automates daily archiving, and runs
+      containerized internal tools under Podman while keeping <strong>SELinux Enforcing</strong>.
+    </p>
+
+    <div class="callout">
+      <strong>Bonus Extensions Implemented (+2 Points):</strong>
+      (1) <strong>Portainer CE</strong> (<code>https://192.168.56.40:9443</code>) alongside Cockpit Podman, and
+      (2) <strong>Apache HTTPS Reverse Proxy</strong> with a self-signed TLS certificate.
+    </div>
+
+    <h2>2. Network &amp; Storage Architecture</h2>
+    <div class="arch-box">Windows Host (Terminal, WinSCP, Explorer, Zenmap, Browser)
+   │
+   ├──► enp0s3 (NAT)       ──► firewalld [public]   ──► HTTP (:80) &amp; HTTPS (:443) ONLY
+   └──► enp0s8 (Host-Only) ──► firewalld [internal] ──► 192.168.56.40/24
+                                 ├── Cockpit (:9090) &amp; SSH Key-Only (:22)
+                                 ├── Samba SMB3 (:445) ──► /srv/share/Audits (LVM vg_data/lv_share, XFS)
+                                 ├── Apache (:80/:443) ──► Custom Portal + Self-Signed TLS
+                                 ├── Podman Quadlets   ──► Gitea (:3000) &amp; Portainer CE (:9443)
+                                 └── systemd Timer     ──► Daily .tar.gz ──► /srv/archives (RAID 1 md0)</div>
+  </div>
+
+  <!-- ==================== PAGE 2: SCRIPTS EXPLAINED ==================== -->
+  <div class="page">
+    <h2>3. Step-by-Step Deployment &amp; Scripts Explained</h2>
+
+    <div class="script-card">
+      <div class="script-title">
+        <span>01_base_and_cockpit.sh</span>
+        <span class="pkg-badge bg-blue">Package 1 · Base &amp; Cockpit</span>
+      </div>
+      <ul>
+        <li><strong>What it does:</strong> Sets hostname <code>srv-cyber</code>, timezone <code>Africa/Tunis</code>, updates all packages, and installs Cockpit (<code>:9090</code>), <code>cockpit-storaged</code>, <code>cockpit-podman</code>, <code>cockpit-sosreport</code>, and <code>pcp</code>.</li>
+        <li><strong>Why:</strong> Provides a modern, socket-activated web console (0 MB RAM when idle) and full OS security patching.</li>
+      </ul>
+    </div>
+
+    <div class="script-card">
+      <div class="script-title">
+        <span>02_users_groups_ssh.sh</span>
+        <span class="pkg-badge bg-cyan">Package 2 · Identities &amp; RBAC</span>
+      </div>
+      <ul>
+        <li><strong>What it does:</strong> Creates groups (<code>analysts</code>, <code>support</code>, <code>cyberguard</code>), 4 accounts (<code>hassen</code> in <code>wheel</code>, <code>yasmine</code>, <code>bassem</code>, and <code>ext.auditor</code> expiring in 30 days via <code>chage -E</code>), 90-day password policy, and <code>2770</code> SGID folders under <code>/srv/cyberguard/</code>.</li>
+        <li><strong>Why:</strong> Enforces strict department isolation (<code>support</code> cannot read <code>analysts</code>) and automatic guest expiration.</li>
+      </ul>
+    </div>
+
+    <div class="script-card">
+      <div class="script-title">
+        <span>03_lvm_raid_samba.sh</span>
+        <span class="pkg-badge bg-green">Package 3 · LVM, RAID 1 &amp; Samba</span>
+      </div>
+      <ul>
+        <li><strong>What it does:</strong> Builds LVM <code>vg_data/lv_share</code> (XFS on <code>/srv/share</code>), RAID 1 mirror <code>/dev/md0</code> (on <code>/srv/archives</code>), and Samba share <code>Audits</code> restricted to <code>@analysts</code> with SELinux context <code>samba_share_t</code>.</li>
+        <li><strong>Why:</strong> LVM + XFS allows live online extension; RAID 1 survives 1 disk failure; <code>samba_share_t</code> keeps SELinux Enforcing.</li>
+      </ul>
+    </div>
+
+    <div class="script-card">
+      <div class="script-title">
+        <span>04_network_fw_ssh_selinux.sh</span>
+        <span class="pkg-badge bg-rose">Package 4 · Hardening &amp; Firewall</span>
+      </div>
+      <ul>
+        <li><strong>What it does:</strong> Sets static IP <code>192.168.56.40/24</code> on <code>enp0s8</code>, configures <code>internal</code> vs <code>public</code> firewalld zones, deploys <code>/etc/ssh/sshd_config.d/00-cyberguard.conf</code> (<code>PermitRootLogin no</code>, <code>PasswordAuthentication no</code>), and verifies SELinux <code>Enforcing</code>.</li>
+        <li><strong>Why:</strong> Prefix <code>00-</code> overrides vendor defaults; separating zones minimizes the public attack surface.</li>
+      </ul>
+    </div>
+
+    <div class="script-card">
+      <div class="script-title">
+        <span>05_apache_systemd_pcp.sh &amp; 06_podman_gitea_portainer.sh</span>
+        <span class="pkg-badge bg-purple">Packages 5 &amp; 6 · Services &amp; Containers</span>
+      </div>
+      <ul>
+        <li><strong>What they do:</strong> Deploy the custom CyberGuard portal + self-signed TLS cert, enable <code>dnf-automatic</code> security updates, schedule <code>cyberguard-backup.timer</code> to RAID 1, enable PCP, and launch <strong>Gitea</strong> (<code>:3000</code>) + <strong>Portainer CE</strong> (<code>:9443</code>) via <strong>Podman Quadlets</strong> (<code>/etc/containers/systemd/*.container</code>) with <code>:Z</code> persistent volumes.</li>
+        <li><strong>Why:</strong> Quadlets auto-start containers on every VM reboot; <code>:Z</code> labels volumes for SELinux automatically.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 3: ACCESS MATRIX, LESSONS & VERIFICATION ==================== -->
+  <div class="page">
+    <h2>4. Accounts &amp; Access Test Matrix</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Groups</th>
+          <th>Test Action</th>
+          <th>Expected</th>
+          <th>Security Mechanism</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>hassen</code></td>
+          <td><code>wheel, analysts</code></td>
+          <td>Cockpit Admin &amp; SSH Key Login</td>
+          <td><strong>ALLOWED</strong></td>
+          <td>Ed25519 key in <code>authorized_keys</code> + <code>wheel</code></td>
+        </tr>
+        <tr>
+          <td><code>yasmine</code></td>
+          <td><code>analysts</code></td>
+          <td>Samba <code>\\192.168.56.40\Audits</code></td>
+          <td><strong>ALLOWED</strong></td>
+          <td><code>valid users = @analysts</code> + <code>samba_share_t</code></td>
+        </tr>
+        <tr>
+          <td><code>bassem</code></td>
+          <td><code>support</code></td>
+          <td>Samba <code>\\192.168.56.40\Audits</code></td>
+          <td><strong>DENIED</strong></td>
+          <td>Not in <code>analysts</code> group; <code>map to guest = Never</code></td>
+        </tr>
+        <tr>
+          <td><code>root</code></td>
+          <td><code>root</code></td>
+          <td><code>ssh root@192.168.56.40</code></td>
+          <td><strong>DENIED</strong></td>
+          <td><code>PermitRootLogin no</code> in <code>00-cyberguard.conf</code></td>
+        </tr>
+        <tr>
+          <td><code>hassen</code></td>
+          <td><code>wheel</code></td>
+          <td>SSH with password (no key)</td>
+          <td><strong>DENIED</strong></td>
+          <td><code>PasswordAuthentication no</code> (<code>publickey</code> only)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Cockpit Podman vs. Portainer CE (+1 Bonus)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Cockpit Podman</th>
+          <th>Portainer CE (<code>:9443</code>)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Architecture</td>
+          <td>Native OS plugin, zero extra container</td>
+          <td>Dedicated container connected to <code>podman.sock</code></td>
+        </tr>
+        <tr>
+          <td>Best For</td>
+          <td>Quick status, logs, and OS-integrated admin</td>
+          <td>Visual stack templates, volume/network inspection, team RBAC</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>6. Real-World Troubleshooting &amp; Lessons Learned</h2>
+    <ul>
+      <li><strong>VirtualBox BIOS &amp; ISO Boot:</strong> Optical ISOs on a SATA controller failed BIOS boot; moving <code>Rocky-10.3-x86_64-minimal.iso</code> to an <strong>IDE Controller</strong> resolved it immediately.</li>
+      <li><strong>Apache <code>ssl.conf</code> Conflict:</strong> The default <code>mod_ssl</code> file referenced a missing <code>localhost.crt</code>; disabling it allowed our custom <code>cyberguard-portal.conf</code> and self-signed TLS cert to load cleanly.</li>
+      <li><strong>Gitea <code>app.ini</code> &amp; Portainer Setup:</strong> Configured Gitea's <code>ROOT_URL</code> in <code>/srv/containers/gitea/gitea/conf/app.ini</code> to <code>http://192.168.56.40:3000/</code> for clean asset loading, and initialized Portainer CE via its container log setup token.</li>
+    </ul>
+
+    <h2>7. Pre-Defense Verification Summary</h2>
+    <p>
+      All services, mounts (<code>/srv/share</code> LVM XFS &amp; <code>/srv/archives</code> RAID 1),
+      firewalld zones, SELinux (<code>Enforcing</code>), <code>cyberguard-backup.timer</code>, and
+      Podman containers (<code>cyberguard-gitea</code> &amp; <code>cyberguard-portainer</code>) were
+      verified to persist across a full VM reboot using <code>07_verify_all_and_export.sh</code>.
+    </p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,309 @@
+/* ============================================================================
+   File: /var/www/html/cyberguard/styles.css
+   Purpose: Clean, dark cybersecurity-themed CSS3 for CyberGuard Corp. portal
+   Note: Uses system fonts and CSS variables so it renders fast with zero internet.
+   ============================================================================ */
+
+/* Define reusable color palette and spacing variables */
+:root {
+  --bg-dark: #0b1120;        /* Deep slate background */
+  --bg-panel: #111827;       /* Card and table panel background */
+  --bg-code: #1e293b;        /* Inline code pill background */
+  --border: #1f2937;         /* Subtle slate border */
+  --text-main: #f1f5f9;      /* High-contrast primary text */
+  --text-muted: #94a3b8;     /* Secondary descriptive text */
+  --accent-cyan: #06b6d4;    /* Primary cybersecurity cyan accent */
+  --accent-green: #10b981;   /* Healthy / Enforcing status green */
+  --accent-purple: #8b5cf6;  /* Bonus / Portainer purple */
+  --accent-amber: #f59e0b;   /* Warning / Restricted SMB amber */
+}
+
+/* Reset box-sizing and default margins */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base body typography and background */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* Centered responsive container */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Inline code styling */
+code {
+  background: var(--bg-code);
+  color: var(--accent-cyan);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+/* Top navigation bar */
+.topbar {
+  background: rgba(17, 24, 39, 0.9);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  color: var(--accent-cyan);
+}
+
+.brand h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Live SELinux / IP status badge */
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: var(--accent-green);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-green);
+  border-radius: 50%;
+}
+
+/* Hero Banner */
+.hero {
+  margin: 32px 0;
+  padding: 28px;
+  background: linear-gradient(135deg, #0f172a 0%, #162238 100%);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-cyan);
+  border-radius: 10px;
+}
+
+.hero h2 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.hero p {
+  color: var(--text-muted);
+  max-width: 780px;
+}
+
+/* Section spacing */
+.section {
+  margin-bottom: 36px;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+/* Responsive 4-card service grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--accent-cyan);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.port {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.badge-cyan   { background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan); }
+.badge-green  { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); }
+.badge-purple { background: rgba(139, 92, 246, 0.15); color: var(--accent-purple); }
+.badge-amber  { background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); }
+
+.card h4 {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: opacity 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.88;
+}
+
+.btn-primary {
+  background: var(--accent-cyan);
+  color: #082f49;
+}
+
+.btn-ghost {
+  border: 1px solid var(--border);
+  color: var(--text-main);
+}
+
+.card-code {
+  background: var(--bg-code);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  color: var(--accent-amber);
+  text-align: center;
+}
+
+/* Two-column layout for tables & security posture */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.panel h3 {
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+  color: var(--accent-cyan);
+}
+
+/* Table styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Security checklist */
+.checklist {
+  list-style: none;
+}
+
+.checklist li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.checklist li:last-child {
+  border-bottom: none;
+}
+
+.checklist strong {
+  color: var(--text-main);
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}

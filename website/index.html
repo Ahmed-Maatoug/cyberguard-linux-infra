@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!-- ============================================================================
+     File: /var/www/html/cyberguard/index.html
+     Project: Topic 20 — CyberGuard Corp. (srv-cyber · 192.168.56.40)
+     Purpose: Custom SME Intranet Portal served by Apache httpd (HTTP & HTTPS)
+     ============================================================================ -->
+<html lang="en">
+<head>
+  <!-- Define UTF-8 character encoding for special symbols -->
+  <meta charset="UTF-8" />
+  <!-- Responsive viewport so the portal renders cleanly on any screen size -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberGuard Corp. — Security &amp; Audit Intranet Portal</title>
+  <!-- Link to external stylesheet (no external CDN needed, works offline in Host-Only LAN) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <!-- SVG Shield Logo (inline so zero external network requests are needed) -->
+        <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        <div>
+          <h1>CyberGuard Corp.</h1>
+          <span class="subtitle">IT Consulting &amp; Security Audit Portal &bull; <code>srv-cyber</code></span>
+        </div>
+      </div>
+      <!-- Live status badge indicating server security posture -->
+      <div class="status-pill">
+        <span class="dot"></span>
+        SELinux: Enforcing &bull; IP: 192.168.56.40
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="container">
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <h2>Internal Operations &amp; Audit Infrastructure</h2>
+      <p>
+        Centralized command portal for <strong>CyberGuard Corp.</strong> analysts and support staff.
+        All services are hardened with <code>firewalld</code> least-privilege zones, key-only SSH,
+        LVM/RAID-1 storage, and persistent Podman containers.
+      </p>
+    </section>
+
+    <!-- Service Quick-Launch Grid (Required by Package 5: links to deployed services) -->
+    <section class="section">
+      <h3 class="section-title">Deployed Infrastructure Services</h3>
+      <div class="grid">
+
+        <!-- Card 1: Gitea (Topic 20 Main Podman App) -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge badge-cyan">Podman Container</span>
+            <span class="port">Port 3000 / HTTPS</span>
+          </div>
+          <h4>Gitea Audit Repository</h4>
+          <p>Internal Git server hosting penetration testing scripts, Nmap profiles, and audit report templates.</p>
+          <div class="card-actions">
+            <!-- Links to HTTPS Reverse Proxy (+1 Bonus) and direct container port -->
+            <a class="btn btn-primary" href="https://192.168.56.40/gitea/" target="_blank">Open via HTTPS Proxy</a>
+            <a class="btn btn-ghost" href="http://192.168.56.40:3000" target="_blank">Direct (:3000)</a>
+          </div>
+        </article>
+
+        <!-- Card 2: Cockpit Web Console (Package 1) -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge badge-green">System Admin</span>
+            <span class="port">Port 9090</span>
+          </div>
+          <h4>Cockpit Management Console</h4>
+          <p>Modern web interface for Storage (LVM/RAID), Networking, Logs (journalctl), PCP Metrics, and Podman.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://192.168.56.40:9090" target="_blank">Launch Cockpit</a>
+          </div>
+        </article>
+
+        <!-- Card 3: Portainer CE (+1 Bonus Complementary Container) -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge badge-purple">Bonus Container</span>
+            <span class="port">Port 9443</span>
+          </div>
+          <h4>Portainer CE</h4>
+          <p>Complementary container management UI connected to the Podman socket for visual stack &amp; volume inspection.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://192.168.56.40:9443" target="_blank">Launch Portainer</a>
+          </div>
+        </article>
+
+        <!-- Card 4: Samba Audits Share (Package 3) -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge badge-amber">Samba SMB3</span>
+            <span class="port">Port 445 (Internal)</span>
+          </div>
+          <h4>Audits Network Share</h4>
+          <p>Confidential audit deliverables stored on LVM XFS (<code>/srv/share/Audits</code>). Restricted strictly to <code>@analysts</code>.</p>
+          <div class="card-code">\\192.168.56.40\Audits</div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Security & Storage Architecture Summary Table -->
+    <section class="section two-col">
+
+      <!-- Left Column: Team Accounts & RBAC -->
+      <div class="panel">
+        <h3>Team Accounts &amp; Access Matrix</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Groups</th>
+              <th>Role &amp; Privileges</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>hassen</code></td>
+              <td><code>wheel, analysts</code></td>
+              <td>Lead Admin (sudo, Cockpit, Audits SMB)</td>
+            </tr>
+            <tr>
+              <td><code>yasmine</code></td>
+              <td><code>analysts</code></td>
+              <td>Security Analyst (Audits SMB, SSH Key)</td>
+            </tr>
+            <tr>
+              <td><code>bassem</code></td>
+              <td><code>support</code></td>
+              <td>IT Support (Support dir only, Audits DENIED)</td>
+            </tr>
+            <tr>
+              <td><code>ext.auditor</code></td>
+              <td><code>analysts</code></td>
+              <td>External Guest (Account expiration active)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Right Column: Hardening & Storage Posture -->
+      <div class="panel">
+        <h3>Security &amp; Storage Posture</h3>
+        <ul class="checklist">
+          <li><strong>SSH Hardening:</strong> <code>PermitRootLogin no</code> &amp; <code>PasswordAuthentication no</code> (Key-only).</li>
+          <li><strong>Firewalld Zones:</strong> <code>internal</code> (192.168.56.0/24) vs minimal <code>public</code> (HTTP/HTTPS only).</li>
+          <li><strong>LVM XFS Storage:</strong> <code>vg_data/lv_share</code> mounted at <code>/srv/share</code> (online-extensible).</li>
+          <li><strong>RAID 1 Fault Tolerance:</strong> <code>/dev/md0</code> mounted at <code>/srv/archives</code> for daily backups.</li>
+          <li><strong>Automation:</strong> <code>cyberguard-backup.timer</code> archiving configs daily at 02:00.</li>
+        </ul>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      CyberGuard Corp. &bull; Topic 20 Capstone Project &bull; Rocky Linux &amp; Podman &bull; École Polytechnique de Sousse
+    </div>
+  </footer>
+
+</body>
+</html>

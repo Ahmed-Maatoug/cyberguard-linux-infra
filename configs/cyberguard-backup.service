@@ -1,0 +1,25 @@
+# ==============================================================================
+# File: /etc/systemd/system/cyberguard-backup.service
+# Purpose: Oneshot systemd service triggered by cyberguard-backup.timer.
+#          Archives the Apache portal, SSH hardening config, and firewall rules
+#          into a timestamped .tar.gz archive on the RAID 1 volume (/srv/archives).
+# ==============================================================================
+
+[Unit]
+# Human-readable description shown in Cockpit Services & systemctl status
+Description=CyberGuard Corp. Daily Configuration & Portal Backup to RAID 1
+# Wait until local filesystems (including /srv/archives RAID 1) are mounted
+After=local-fs.target
+
+[Service]
+# "oneshot" means the service runs a single command/script and exits cleanly
+Type=oneshot
+
+# Execute tar to compress the website and key configs into /srv/archives/
+# -c = create, -z = gzip compress, -f = output file path
+# $(date +%%F_%%H-%%M) adds YYYY-MM-DD_HH-MM (%% escapes % inside systemd units)
+ExecStart=/usr/bin/bash -c '/usr/bin/tar -czf /srv/archives/cyberguard-backup-$(date +%%F_%%H-%%M).tar.gz /var/www/html/cyberguard /etc/ssh/sshd_config.d/00-cyberguard.conf /etc/samba/smb.conf /etc/httpd/conf.d/cyberguard-portal.conf'
+
+# Log standard output and errors directly to systemd journal (viewable in Cockpit Logs)
+StandardOutput=journal
+StandardError=journal

@@ -1,0 +1,33 @@
+# ==============================================================================
+# File: /etc/containers/systemd/portainer.container
+# Purpose: Podman Quadlet unit for Portainer CE (Complementary 2nd container +1 Bonus).
+#          Manages Podman containers via Web UI on port 9443 (HTTPS) for side-by-side
+#          comparison with Cockpit Podman Containers.
+# ==============================================================================
+
+[Unit]
+Description=Portainer CE Container Management UI (for Podman)
+# Requires the Podman API socket to be active so Portainer can control Podman
+Requires=podman.socket
+After=network-online.target podman.socket
+
+[Container]
+# Official Portainer Community Edition image
+Image=docker.io/portainer/portainer-ce:latest
+ContainerName=cyberguard-portainer
+# Portainer HTTPS Web UI on port 9443
+PublishPort=9443:9443
+# Persistent volume for Portainer settings, users, and stacks (:Z for SELinux)
+Volume=/srv/containers/portainer:/data:Z
+# Mount the Podman UNIX socket as /var/run/docker.sock so Portainer speaks to Podman
+# Note: :Z is NOT used on system sockets; instead SELinux/privileged or socket access is used
+Volume=/run/podman/podman.sock:/var/run/docker.sock
+# Allow Portainer container to communicate with the host Podman socket under SELinux
+SecurityLabelDisable=true
+
+[Service]
+Restart=always
+TimeoutStartSec=90
+
+[Install]
+WantedBy=multi-user.target default.target

@@ -1,0 +1,40 @@
+# ==============================================================================
+# File: /etc/samba/smb.conf (Audits share section - managed via Cockpit File Sharing or smb.conf)
+# Purpose: Publish the "Audits" SMB network share strictly for the "analysts" group.
+# Topic 20 Requirement: "Audits share strictly restricted to analysts"
+# ==============================================================================
+
+[global]
+    # Windows workgroup name (matches default Windows WORKGROUP)
+    workgroup = WORKGROUP
+    # NetBIOS / server description shown in Windows Network
+    server string = CyberGuard Corp. Audit Server (srv-cyber)
+    # Use modern SMB3/SMB2 protocols only; disable insecure SMB1
+    server min protocol = SMB2
+    # Log per-client machine for audit traceability
+    log file = /var/log/samba/log.%m
+    max log size = 1000
+    # Security mode: authenticate against local Samba user database (tdbsam)
+    security = user
+    # Reject unknown users instead of mapping them to guest
+    map to guest = Never
+
+[Audits]
+    # Human-readable description visible in Windows Explorer
+    comment = CyberGuard Confidential Audit Reports (Analysts Only)
+    # Physical path on the LVM XFS volume (/dev/vg_data/lv_share mounted at /srv/share)
+    path = /srv/share/Audits
+    # Make the share visible when browsing \\192.168.56.40
+    browseable = yes
+    # Allow write operations (creating/editing/deleting audit files)
+    writable = yes
+    read only = no
+    # STRICT ACCESS CONTROL: Only members of the "analysts" Linux group
+    # (hassen and yasmine) may connect. "bassem" (support) is DENIED!
+    valid users = @analysts
+    # Force all newly created files to belong to group "analysts"
+    force group = analysts
+    # Newly created files get rw-rw---- (0660): owner & group can read/write, others none
+    create mask = 0660
+    # Newly created directories get rwxrwx--- (0770): strict isolation
+    directory mask = 0770

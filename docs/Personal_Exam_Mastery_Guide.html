@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Exam Mastery Guide — Topic 20 (CyberGuard Corp.)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --border: #1f2937;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --purple: #8b5cf6;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 28px 20px;
+    }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--cyan);
+      padding: 24px 28px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+    }
+    .hero h1 { font-size: 1.7rem; margin-bottom: 6px; color: #fff; }
+    .hero p { color: var(--muted); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: var(--cyan);
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--cyan); font-weight: 600; }
+    td { color: var(--muted); }
+    td strong { color: var(--text); }
+    code {
+      background: #1e293b;
+      color: var(--amber);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 0.88em;
+    }
+    ul, ol { margin-left: 20px; color: var(--muted); }
+    li { margin-bottom: 8px; }
+    li strong { color: var(--text); }
+    .qa { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .qa:last-child { border-bottom: none; margin-bottom: 0; }
+    .q { color: var(--green); font-weight: 700; margin-bottom: 4px; }
+    .a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>Personal Exam Mastery Guide — Topic 20 (CyberGuard Corp.)</h1>
+      <p>Your private cheat sheet: plain-English keywords, shortcuts, GUI-to-CLI mapping, 15-min demo script, and Jury Q&amp;A.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Plain-English Keywords (No Jargon!)</h2>
+      <table>
+        <thead><tr><th>Term</th><th>What It Means in Simple Words</th></tr></thead>
+        <tbody>
+          <tr><td><strong>SSH / <code>sshd</code></strong></td><td>Encrypted remote terminal (port <code>22</code>). <code>ssh</code> is the Windows client; <code>sshd</code> is the Linux server daemon.</td></tr>
+          <tr><td><strong>SELinux (<code>Enforcing</code>)</strong></td><td>Kernel bodyguard. Even if a service is hacked, SELinux blocks it from touching files it isn't labeled for (<code>samba_share_t</code>, <code>container_file_t</code>).</td></tr>
+          <tr><td><strong><code>firewalld</code> Zones</strong></td><td>Network gatekeeper. <code>public</code> allows HTTP/HTTPS only; <code>internal</code> (<code>192.168.56.0/24</code>) allows Cockpit, SSH, Samba, Gitea, Portainer.</td></tr>
+          <tr><td><strong>LVM (<code>vg_data/lv_share</code>)</strong></td><td>Virtualized disk space formatted in XFS so <code>/srv/share</code> can be grown <strong>live</strong> (<code>lvextend -r</code>) without unmounting.</td></tr>
+          <tr><td><strong>RAID 1 (<code>/dev/md0</code>)</strong></td><td>Mirrors <code>/srv/archives</code> across 2 disks. If 1 disk dies, the server keeps running with <strong>zero data loss</strong>.</td></tr>
+          <tr><td><strong>Podman &amp; Quadlets</strong></td><td>Runs apps in isolated boxes without a daemon. Quadlets (<code>.container</code> files) auto-start Gitea &amp; Portainer on every reboot.</td></tr>
+          <tr><td><strong>Gitea (<code>:3000</code>)</strong></td><td>Private, self-hosted GitHub for CyberGuard's audit scripts and report templates.</td></tr>
+          <tr><td><strong>Portainer CE (<code>:9443</code>)</strong></td><td>Like <strong>Docker Desktop in a browser</strong> — visual dashboard for your Podman containers (<strong>+1 Bonus Point</strong>).</td></tr>
+          <tr><td><strong>Cockpit (<code>:9090</code>)</strong></td><td>Web control panel for the entire Linux server (Users, Storage, Network, Logs, Timers, Podman).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>2. Essential Shortcuts &amp; Logins</h2>
+      <ul>
+        <li><strong>VirtualBox Release Mouse:</strong> <code>Right Ctrl</code> (Host Key)</li>
+        <li><strong>Windows Terminal Paste:</strong> <code>Right-Click</code> or <code>Ctrl + V</code></li>
+        <li><strong>Cockpit Login (<code>https://192.168.56.40:9090</code>):</strong> <code>hassen</code> / <code>Cyber@2026!</code> (click <em>Turn on administrative access</em>)</li>
+        <li><strong>Samba Share (<code>\\192.168.56.40\Audits</code>):</strong> <code>yasmine</code> / <code>Analyst@2026!</code> (Allowed) &bull; <code>bassem</code> / <code>Support@2026!</code> (Denied)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>3. Cockpit GUI vs. Behind-the-Scenes CLI</h2>
+      <table>
+        <thead><tr><th>Task</th><th>Cockpit GUI</th><th>Linux CLI Command</th></tr></thead>
+        <tbody>
+          <tr><td>SELinux Status</td><td>Overview / Terminal</td><td><code>getenforce</code></td></tr>
+          <tr><td>Users &amp; Expiry</td><td>Accounts</td><td><code>chage -E YYYY-MM-DD ext.auditor</code></td></tr>
+          <tr><td>LVM Live Extend</td><td>Storage &rarr; <code>lv_share</code> &rarr; Grow</td><td><code>lvextend -r -L +1G /dev/vg_data/lv_share</code></td></tr>
+          <tr><td>RAID 1 Status</td><td>Storage &rarr; MDRAID</td><td><code>mdadm --detail /dev/md0</code></td></tr>
+          <tr><td>Firewall Zones</td><td>Networking &rarr; Firewall</td><td><code>firewall-cmd --list-all-zones</code></td></tr>
+          <tr><td>Backup Timer</td><td>Services &rarr; Timers</td><td><code>systemctl list-timers --all</code></td></tr>
+          <tr><td>Containers</td><td>Podman Containers</td><td><code>podman ps -a</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>4. Your 15-Minute Defense Script</h2>
+      <ol>
+        <li><strong>5-Min Presentation:</strong> Open your PDF report. Explain CyberGuard Corp. (Topic 20), 2 NICs (NAT vs Host-Only), LVM + RAID 1, Least-Privilege Firewall, and your +2 Bonus (Portainer CE + HTTPS Reverse Proxy).</li>
+        <li><strong>10-Min Live Demo:</strong>
+          <ul>
+            <li>Run <code>sudo reboot</code> in SSH, wait ~20s, open <code>https://192.168.56.40</code> (CyberGuard Portal).</li>
+            <li>Log into <strong>Cockpit</strong> (<code>:9090</code>) as <code>hassen</code> &rarr; show Storage, Timers, and Podman.</li>
+            <li>In PowerShell: show <code>ssh root@192.168.56.40</code> is <strong>Denied</strong>, while <code>ssh hassen@192.168.56.40</code> <strong>Works</strong> via key.</li>
+            <li>In File Explorer: open <code>\\192.168.56.40\Audits</code> as <code>yasmine</code> (Works).</li>
+            <li>Open <strong>Gitea</strong> (<code>:3000</code>) and <strong>Portainer</strong> (<code>:9443</code>) to prove containers &amp; data survived reboot.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>5. Top Jury "Behind the Scenes" Q&amp;A</h2>
+      <div class="qa">
+        <div class="q">Q: Why did you name the SSH file <code>00-cyberguard.conf</code>?</div>
+        <div class="a">A: OpenSSH applies the <strong>first</strong> matching directive in <code>/etc/ssh/sshd_config.d/</code>. Prefixing with <code>00-</code> guarantees our rules override vendor defaults.</div>
+      </div>
+      <div class="qa">
+        <div class="q">Q: What does <code>:Z</code> do in Podman volume mounts?</div>
+        <div class="a">A: It automatically applies the SELinux <code>container_file_t</code> label to the host folder so the container can write to it while SELinux stays <code>Enforcing</code>.</div>
+      </div>
+      <div class="qa">
+        <div class="q">Q: How do your containers auto-start after a reboot?</div>
+        <div class="a">A: Using <strong>Podman Quadlets</strong> (<code>/etc/containers/systemd/*.container</code>), which <code>systemd</code> converts into services at boot.</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

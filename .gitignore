@@ -1,0 +1,5 @@
+CREDENTIALS.txt
+*.vdi
+*.iso
+*.zip
+.DS_Store

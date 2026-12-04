@@ -1,0 +1,38 @@
+# ==============================================================================
+# File: /etc/containers/systemd/gitea.container
+# Purpose: Podman Quadlet unit for Gitea (Topic 20 main business container).
+#          Automatically generates a systemd service on boot (`systemctl daemon-reload`)
+#          so Gitea starts automatically after every VM reboot!
+# ==============================================================================
+
+[Unit]
+Description=CyberGuard Gitea Container (Audit Scripts & Report Templates)
+# Start after network and local storage are ready
+After=network-online.target local-fs.target
+
+[Container]
+# Official lightweight Gitea rootless/standard container image
+Image=docker.io/gitea/gitea:latest
+# Fixed container name shown in `podman ps` and Cockpit Podman
+ContainerName=cyberguard-gitea
+# Expose Gitea web UI on port 3000 and Gitea SSH on port 2222
+PublishPort=3000:3000
+PublishPort=2222:22
+# Persistent host volume mapped to /data inside container.
+# The ":Z" suffix automatically relabels the host directory with the proper
+# SELinux context (container_file_t) while keeping SELinux Enforcing!
+Volume=/srv/containers/gitea:/data:Z
+# Set container timezone to match the server
+Environment=TZ=Africa/Tunis
+# Configure Gitea root URL when accessed behind the HTTPS reverse proxy
+Environment=GITEA__server__ROOT_URL=https://192.168.56.40/gitea/
+
+[Service]
+# Always restart the container if it crashes
+Restart=always
+# Wait up to 90s when pulling or starting
+TimeoutStartSec=90
+
+[Install]
+# Automatically start this container on VM boot
+WantedBy=multi-user.target default.target
